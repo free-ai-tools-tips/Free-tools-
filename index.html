@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parves Tech AI | @parves075</title>
+<meta name="claude:search" content="Landing page for Parves Tech AI with links to the X profile @parves075 and the Telegram channel ParvesTechAi. Colorful dark layout with an animated promo, quick AI tips, and an English and Bangla toggle.">
+<meta name="description" content="Parves Tech AI. Follow @parves075 on X and join the ParvesTechAi Telegram channel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0716;
+    --fg: #fff7ef;
+    --muted: #c9b8d9;
+    --line: #3a2a52;
+    --card: #1a1030;
+    --hover: #26163f;
+    --pink: #ff5fa2;
+    --amber: #ffb547;
+    --cyan: #6ee7ff;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(circle at 12% 0%, rgba(255, 95, 162, 0.35), transparent 40%),
+      radial-gradient(circle at 92% 18%, rgba(110, 231, 255, 0.25), transparent 45%),
+      radial-gradient(circle at 50% 100%, rgba(255, 181, 71, 0.18), transparent 50%),
+      var(--bg);
+    color: var(--fg);
+    font-family: "Inter", "Hind Siliguri", system-ui, sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 20px 40px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .handle { color: var(--fg); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+  .handle:hover { text-decoration: underline; }
+  .lang { display: flex; gap: 4px; }
+  .lang button {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: linear-gradient(90deg, var(--pink), var(--cyan)); color: #1a0a1f; border-color: transparent; }
+  button:focus-visible, a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+  main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 40px 0; }
+  h1 {
+    font-size: clamp(2.2rem, 7vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    background: linear-gradient(90deg, var(--pink), var(--amber), var(--cyan));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .lede { margin-top: 16px; color: var(--muted); font-size: 1.05rem; max-width: 52ch; }
+
+  .actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--fg);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: background 0.15s ease;
+  }
+  .btn:hover { background: var(--hover); }
+  .btn.primary { background: linear-gradient(90deg, var(--pink), var(--amber)); color: #1a0a1f; border-color: transparent; }
+  .btn.primary:hover { filter: brightness(1.08); }
+
+  .video { margin-bottom: 32px; }
+  .frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    overflow: hidden;
+  }
+  .ad-slides { position: absolute; inset: 0; display: grid; }
+  .ad-slide {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px;
+    text-align: center;
+    opacity: 0;
+    animation: adFade 12s infinite;
+  }
+  .ad-slide:nth-child(2) { animation-delay: 4s; }
+  .ad-slide:nth-child(3) { animation-delay: 8s; }
+  .ad-slide strong {
+    font-size: clamp(1.4rem, 4.5vw, 2.2rem);
+    background: linear-gradient(90deg, var(--pink), var(--amber), var(--cyan));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .ad-slide span { color: var(--muted); font-size: 0.95rem; }
+  @keyframes adFade {
+    0% { opacity: 0; transform: translateY(14px); }
+    8%, 28% { opacity: 1; transform: none; }
+    36%, 100% { opacity: 0; transform: translateY(-8px); }
+  }
+
+  .flow { margin-bottom: 32px; }
+  .flow h2 { font-size: 1.1rem; font-weight: 600; margin-bottom: 12px; }
+  .steps { list-style: none; display: grid; gap: 12px; }
+  .step {
+    display: flex;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+  }
+  .step-n {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, var(--pink), var(--amber));
+    color: #1a0a1f;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+  }
+  .step strong { display: block; }
+  .step p { color: var(--muted); font-size: 0.92rem; margin: 2px 0 10px; }
+  .step .btn { padding: 8px 14px; font-size: 0.88rem; }
+  .done-row { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; color: var(--muted); font-size: 0.88rem; cursor: pointer; }
+  .btn[disabled] { opacity: 0.4; pointer-events: none; }
+
+  .feedback { margin-bottom: 32px; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+  .feedback h2 { font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; }
+  .feedback p { color: var(--muted); font-size: 0.95rem; margin-bottom: 12px; }
+
+  .tips { margin-bottom: 32px; }
+  .tips h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .tip-list { display: grid; gap: 10px; list-style: none; }
+  .tip {
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--pink);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .tip:nth-child(2) { border-left-color: var(--amber); }
+  .tip:nth-child(3) { border-left-color: var(--cyan); }
+  .tip strong { color: var(--fg); display: block; margin-bottom: 4px; }
+
+  footer { color: var(--muted); font-size: 0.85rem; padding-top: 16px; border-top: 1px solid var(--line); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+    .ad-slide { animation: none; opacity: 0; }
+    .ad-slide:first-child { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="handle" href="https://x.com/parves075" target="_blank" rel="noopener">@parves075</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="bn" aria-pressed="false">বাংলা</button>
+    </div>
+  </header>
+
+  <main>
+    <h1 data-en="Parves Tech AI" data-bn="পারভেস টেক এআই"></h1>
+    <p class="lede" data-en="AI tools, tutorials and updates, shared as they happen. Follow along on X and Telegram." data-bn="এআই টুলস, টিউটোরিয়াল আর আপডেট, যখন যা আসে তখনই শেয়ার করা হয়। X আর Telegram-এ সাথে থাকুন।"></p>
+
+    <div class="actions">
+      <a class="btn primary" href="https://x.com/parves075" target="_blank" rel="noopener" data-en="Follow on X" data-bn="X-এ ফলো করুন">Follow on X</a>
+      <a class="btn" href="https://t.me/ParvesTechAi" target="_blank" rel="noopener" data-en="Join Telegram" data-bn="Telegram-এ জয়েন করুন">Join Telegram</a>
+    </div>
+  </main>
+
+  <section class="video" aria-label="Promo">
+    <div class="frame ad">
+      <div class="ad-slides">
+        <div class="ad-slide">
+          <strong>AI tools, tutorials &amp; updates</strong>
+          <span>New AI tools explained in simple steps</span>
+        </div>
+        <div class="ad-slide">
+          <strong>Follow on X</strong>
+          <span>@parves075 · Latest posts go up here first</span>
+        </div>
+        <div class="ad-slide">
+          <strong>Join Telegram</strong>
+          <span>@ParvesTechAi · Quick updates and daily picks</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="flow" aria-labelledby="flow-title">
+    <h2 id="flow-title">Start here</h2>
+    <ol class="steps">
+      <li class="step">
+        <span class="step-n">1</span>
+        <div>
+          <strong>Follow on X</strong>
+          <p>Get the latest posts first.</p>
+          <a class="btn primary" href="https://x.com/parves075" target="_blank" rel="noopener">Follow @parves075</a>
+          <label class="done-row"><input type="checkbox" class="done"> I followed</label>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-n">2</span>
+        <div>
+          <strong>Join Telegram</strong>
+          <p>Quick updates and daily picks.</p>
+          <a class="btn" href="https://t.me/ParvesTechAi" target="_blank" rel="noopener">Join @ParvesTechAi</a>
+          <label class="done-row"><input type="checkbox" class="done"> I joined</label>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-n">3</span>
+        <div>
+          <strong>Get the free tools</strong>
+          <p>Unlocks after you tick steps 1 and 2.</p>
+          <a class="btn primary" id="freeTools" href="https://free-ai-tools-tips.vercel.app/" target="_blank" rel="noopener" disabled>Open free tools</a>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="tips" aria-labelledby="tips-title">
+    <h2 id="tips-title" data-en="Quick AI tips" data-bn="দ্রুত এআই টিপস">Quick AI tips</h2>
+    <ul class="tip-list">
+      <li class="tip"><strong>Learn one tool first</strong>Get comfortable with one AI tool before trying the next. Depth beats switching every week.</li>
+      <li class="tip"><strong>Write clear prompts</strong>Say what you want, who it is for, the tone, and the length. Vague prompts give vague results.</li>
+      <li class="tip"><strong>Check before you share</strong>AI can sound confident and still be wrong. Verify names, numbers and facts before you post them.</li>
+    </ul>
+  </section>
+
+  <section class="feedback" aria-labelledby="feedback-title">
+    <h2 id="feedback-title">Feedback &amp; response</h2>
+    <p>Your questions and feedback are welcome. Send them to the Telegram channel and they will be read there.</p>
+    <a class="btn" href="https://t.me/ParvesTechAi" target="_blank" rel="noopener">Send feedback on Telegram</a>
+  </section>
+
+  <footer>
+    <span data-en="© Parves Tech AI" data-bn="© পারভেস টেক এআই"></span>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('.lang button');
+    var nodes = document.querySelectorAll('[data-en]');
+    function setLang(lang) {
+      document.documentElement.lang = lang === 'bn' ? 'bn' : 'en';
+      nodes.forEach(function (el) {
+        var text = el.getAttribute('data-' + lang);
+        if (text != null) el.textContent = text;
+      });
+      buttons.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
+      });
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+    });
+    var gate = document.getElementById('freeTools');
+    var checks = document.querySelectorAll('.done');
+    function updateGate() {
+      var ok = Array.prototype.every.call(checks, function (c) { return c.checked; });
+      gate.toggleAttribute('disabled', !ok);
+      gate.setAttribute('aria-disabled', String(!ok));
+    }
+    checks.forEach(function (c) { c.addEventListener('change', updateGate); });
+    updateGate();
+    setLang('en');
+  })();
+</script>
+</body>
+</html>
